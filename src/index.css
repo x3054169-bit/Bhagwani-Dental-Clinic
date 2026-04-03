@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-brand-dark: #28323f;
+  --color-brand-blue: #567daa;
+  --color-brand-green: #25D366;
+  --color-brand-gray: #e9e9e9;
+  --color-brand-white: #fbfbfb;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-brand-white text-brand-dark antialiased font-sans;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight font-bold;
+  }
+}
+
+.glass-nav {
+  @apply bg-white/40 backdrop-blur-xl border border-white/20 rounded-full px-6 py-2;
+}
+
+.btn-primary {
+  @apply bg-white text-brand-dark hover:bg-brand-gray px-8 py-3 rounded-xl font-bold transition-all duration-300 active:scale-95 shadow-sm;
+}
+
+.btn-dark {
+  @apply bg-brand-dark text-white hover:bg-brand-dark/90 px-8 py-3 rounded-xl font-bold transition-all duration-300 active:scale-95;
+}
+
+.card-white {
+  @apply bg-brand-white p-8 rounded-[32px] border border-brand-gray shadow-sm hover:shadow-md transition-all duration-500;
+}
+
+.hero-gradient {
+  @apply bg-brand-blue text-white rounded-[40px] overflow-hidden;
+}
+
+.section-padding {
+  @apply py-12 px-4 md:py-24 md:px-8;
+}
+
+/* Lenis smooth scroll requirements */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Bhagwani Dental Clinic & Implant Center",
+  "description": "Premium dental clinic and implant center in Indore led by Dr. Himanshu Bhagwani. Specializing in RCT, Implants, and painless dental care.",
+  "requestFramePermissions": ["geolocation"]
+}
