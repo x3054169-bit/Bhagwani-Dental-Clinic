@@ -1,4 +1,4 @@
-import { Phone, MessageCircle } from 'lucide-react';
+import { Phone, MessageCircle, ArrowUp } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useState, useEffect } from 'react';
 
@@ -16,6 +16,13 @@ export default function FloatingCTA() {
     window.addEventListener('scroll', toggleVisibility);
     return () => window.removeEventListener('scroll', toggleVisibility);
   }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  };
 
   return (
     <>
@@ -52,10 +59,22 @@ export default function FloatingCTA() {
       <AnimatePresence>
         {isVisible && (
           <div className="fixed bottom-6 right-6 z-50 hidden md:flex flex-col gap-4">
+            <motion.button
+              initial={{ scale: 0, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0, opacity: 0 }}
+              onClick={scrollToTop}
+              className="w-14 h-14 bg-white text-brand-dark rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform active:scale-95 border border-brand-gray"
+              aria-label="Back to Top"
+            >
+              <ArrowUp size={24} />
+            </motion.button>
+
             <motion.a
               initial={{ scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0, opacity: 0 }}
+              transition={{ delay: 0.1 }}
               href="https://wa.me/919893050515?text=I%20want%20to%20book%20an%20appointment"
               target="_blank"
               rel="noopener noreferrer"
@@ -69,7 +88,7 @@ export default function FloatingCTA() {
               initial={{ scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0, opacity: 0 }}
-              transition={{ delay: 0.1 }}
+              transition={{ delay: 0.2 }}
               href="tel:+919893050515"
               className="w-14 h-14 bg-brand-blue text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform active:scale-95"
               aria-label="Call Now"

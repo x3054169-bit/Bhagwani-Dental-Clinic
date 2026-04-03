@@ -7,11 +7,12 @@ export default function About() {
       <div className="container mx-auto">
         <div className="flex flex-col lg:flex-row gap-12 md:gap-20 items-center">
           <div className="lg:w-1/2 relative w-full">
-            <div className="rounded-[32px] md:rounded-[40px] overflow-hidden aspect-[4/5] relative z-10">
+            <div className="rounded-[32px] md:rounded-[40px] overflow-hidden aspect-[4/5] relative z-10 bg-brand-gray">
               <img 
                 src="https://images.unsplash.com/photo-1667133295308-9ef24f71952e?q=80&w=757&auto=format&fit=crop" 
-                alt="Dr. Himanshu Bhagwani" 
+                alt="Dr. Himanshu Bhagwani - Implantologist & Cosmetic Dentist" 
                 className="w-full h-full object-cover"
+                loading="lazy"
                 referrerPolicy="no-referrer"
               />
             </div>

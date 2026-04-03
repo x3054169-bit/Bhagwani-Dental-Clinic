@@ -28,18 +28,18 @@ export default function Reviews() {
   return (
     <section id="reviews" className="section-padding bg-brand-white overflow-hidden">
       <div className="container mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-16 gap-6 md:gap-8">
           <div className="max-w-2xl">
-            <div className="text-xs font-bold uppercase tracking-widest text-brand-dark/40 mb-4">Patient Stories</div>
-            <h3 className="text-5xl md:text-7xl font-bold text-brand-dark">
+            <div className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-brand-dark/40 mb-3 md:mb-4">Patient Stories</div>
+            <h3 className="text-4xl md:text-7xl font-bold text-brand-dark leading-tight">
               Trusted by patients
             </h3>
           </div>
-          <div className="flex items-center gap-4 bg-brand-gray px-8 py-4 rounded-3xl border border-brand-gray">
+          <div className="flex items-center gap-4 bg-brand-gray px-6 md:px-8 py-3 md:py-4 rounded-2xl md:rounded-3xl border border-brand-gray/50">
             <div className="flex text-brand-dark">
-              {[...Array(5)].map((_, i) => <Star key={i} size={20} fill="currentColor" />)}
+              {[...Array(5)].map((_, i) => <Star key={i} size={18} className="md:w-5 md:h-5" fill="currentColor" />)}
             </div>
-            <div className="font-bold text-brand-dark text-xl">5.0 Rating</div>
+            <div className="font-bold text-brand-dark text-lg md:text-xl">5.0 Rating</div>
           </div>
         </div>
 

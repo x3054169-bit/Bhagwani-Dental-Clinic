@@ -45,16 +45,17 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-4">
-          <a href="tel:+919893050515" className="hidden md:flex btn-primary items-center gap-2">
+          <a href="tel:+919893050515" className="hidden md:flex btn-primary items-center gap-2" aria-label="Book Appointment by calling">
             <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
             Book Appointment
           </a>
           
           {/* Mobile Toggle */}
           <button 
-            className="lg:hidden p-2.5 md:p-3 bg-white/20 backdrop-blur-md border border-white/20 rounded-xl md:rounded-2xl text-white" 
+            className="lg:hidden p-2.5 md:p-3 bg-white/20 backdrop-blur-md border border-white/20 rounded-xl md:rounded-2xl text-white transition-colors hover:bg-white/30" 
             onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle Menu"
+            aria-label={isOpen ? "Close Menu" : "Open Menu"}
+            aria-expanded={isOpen}
           >
             {isOpen ? <X size={20} className="md:w-6 md:h-6" /> : <Menu size={20} className="md:w-6 md:h-6" />}
           </button>
